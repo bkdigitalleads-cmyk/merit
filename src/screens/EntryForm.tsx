@@ -224,6 +224,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={cancel}>
       <KeyboardAvoidingView
+        enabled={Platform.OS !== 'ios'}
         style={{ flex: 1, backgroundColor: theme.bg }}
         behavior={Platform.OS === 'ios' ? 'padding' : undefined}
       >
@@ -241,7 +242,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
           </Pressable>
         </View>
 
-        <ScrollView contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
+        <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll} keyboardShouldPersistTaps="handled">
           {!editing && (
             <Card theme={theme} style={{ ...styles.fieldCard, backgroundColor: theme.cardAlt }}>
               {timerStart == null ? (
@@ -377,6 +378,7 @@ export default function EntryFormModal({ visible, entryId, onClose }: Props) {
               placeholder="Sorted donations and packed 40 grocery boxes"
               placeholderTextColor={theme.textFaint}
               multiline
+              scrollEnabled={false}
             />
           </Card>
 
