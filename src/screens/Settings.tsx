@@ -105,7 +105,7 @@ export default function SettingsScreen() {
   const goalLabel = preset ? preset.label : 'Choose your goal';
 
   return (
-    <ScrollView contentContainerStyle={styles.scroll}>
+    <ScrollView automaticallyAdjustKeyboardInsets contentContainerStyle={styles.scroll}>
       <Text style={[styles.title, { color: theme.text }]}>Settings</Text>
 
       {!isPro && (
