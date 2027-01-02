@@ -2,6 +2,12 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: App code, for the version after 1.0.4 build 8 (branch claude/target-hours-typing, pull request, NOT merged, no build). The trial line on the upgrade screen.
+  - What changed: src/screens/Paywall.tsx: the line under the headline no longer falls back to the words "3 days free". It says "Start with 3 days free." only when the App Store reports a free trial on the weekly plan, and leaves that sentence out otherwise (also while the plans are still loading). This rides on the same branch and pull request as the target hours fix below.
+  - Why: The six older apps carried those words fixed in the code. They are true today (the weekly plan has a 3 day trial in App Store Connect, checked Jan 1), but the screen would have gone on promising a trial if one were ever ended, as was done on Signature Maker and HTML Viewer. Still open: someone who already used a trial is shown trial wording and is charged at once; the newer apps check for that and this one does not yet.
+  - Before merging: raise ios.buildNumber (and the version) in app.json; this branch leaves them alone. Merging touches src/, so it builds.
+  - Noticed, not changed: AUDIT.md numbers 3 to 7 are still true (Jan 1 check).
+  - Checked: npx tsc --noEmit passes. Not run in the simulator or on a phone. No purchases code, product id or database code touched.
 - 2027-01-01: App code, for the version after 1.0.4 build 8 (branch claude/target-hours-typing, pull request, NOT merged, no build). Target hours in Settings can be cleared and retyped.
   - What changed: src/screens/Settings.tsx. The Target hours box now holds what is being typed, and the goal changes only when the typing is done: when the keyboard closes, or when Settings goes away (the tabs take the screen down, so leaving Settings with the keyboard still up also saves). An empty box or a zero puts the old number back. Only digits are kept. AUDIT.md number 1 is marked.
   - Why: every key used to be saved at once, and an empty box was turned into 1. With a goal of 25, clearing the box and typing 40 gave 140, and the Home ring and the school PDF used 140. Found in the Oct 15 audit, seen again in the Dec 27 simulator test, raised in the Jan 1 health check.
