@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: Website only, no app build (app.json still 1.0.4 build 8; branch claude/site-dashes, pull request, merged on Brian's word the same evening). Every em dash on the site pages is gone (index.html privacy.html support.html): each one became a comma, a colon, a full stop or a pair of brackets, and the page titles use a bar before the app name. No sentence changed its meaning; the privacy page says exactly what it said.
+  - Why: the Jan 1 health check found the site text still carried em dashes (the rule for text other people read is none).
+  - Noticed, not changed: The front page says "Merit Pro unlocks"; the newer apps avoid that word. AUDIT.md number 1 (target hours) is being fixed on its own branch.
+  - Checked: no em dash or &mdash; left in the changed pages (script count), the page's structured data still parses, tag counts unchanged, npx tsc --noEmit passes. .eas/workflows/deploy.yml does not list these files, so the merge starts no EAS build.
 - 2027-01-01: Repo only, no app build (app.json still 1.0.4 build 8; branch claude/ignore-file, pull request, NOT merged). The repo gets a .gitignore.
   - What changed: a new .gitignore, the same five lines the other 21 app repos have (node_modules/, .expo/, *.log, .DS_Store, store/node_modules/). No app file touched.
   - Why: Merit was the only repo without one, so a plain "git add" could pick up the installed packages. That happened once at the end of December: GitHub's secret scanning (alert 1, opened Dec 28 or 29) found a Google key inside a third-party package under node_modules in a commit that is on no branch now. The key belongs to that package, not to this app or to Brian. The alert can be closed on GitHub as not ours; that click is Brian's.
