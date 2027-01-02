@@ -1,6 +1,7 @@
 # Merit audit (Oct 15 2026)
 ## Findings
 1. [MED] The Target hours field can't be cleared, so typing a new goal produces the wrong number, and that number prints on the PDF
+   - FIXED in the version after 1.0.4 (branch claude/target-hours-typing, pull request, not merged yet; the version number and commit go here when it ships)
    - Where: src/screens/Settings.tsx:135-138
    - What happens: The field is controlled by settings.goalHours, and every keystroke writes `Math.max(1, Number(v) || 0) || 1`. A user on the NHS preset (25) backspaces to type 40: "25" becomes "2", then "", which is coerced to 1 and the field shows "1". Typing 4 and 0 gives "14" and then "140". The Home ring, "Goal reached" and the school PDF ("Goal: 140 hours", "18% of the 140-hour goal") all use 140.
    - Fix: keep a local text state for the input. Commit on blur/submit (parse; if empty or ≤0, revert to the previous value), the same way Given's mileage field does (commitMileage).

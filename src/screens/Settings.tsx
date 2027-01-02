@@ -1,5 +1,5 @@
 import Constants from 'expo-constants';
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Alert,
   FlatList,
@@ -31,6 +31,26 @@ export default function SettingsScreen() {
   const [goalPickerOpen, setGoalPickerOpen] = useState(false);
 
   const preset = getGoalPreset(settings.goalKey);
+
+  // Target hours: the box holds what is being typed, and the goal only changes when the typing is done
+  // (the keyboard closes, or the screen goes away). An empty box or a zero puts the old number back.
+  const currentHours = settings.goalHours ?? goal.totalHours;
+  const [hoursText, setHoursText] = useState(String(currentHours));
+  useEffect(() => {
+    setHoursText(String(currentHours));
+  }, [currentHours]);
+  const commitHours = () => {
+    const n = Math.round(Number(hoursText));
+    if (!hoursText || !isFinite(n) || n <= 0) {
+      setHoursText(String(currentHours));
+      return;
+    }
+    setHoursText(String(n));
+    if (n !== currentHours) updateSettings({ goalHours: n });
+  };
+  const commitHoursRef = useRef(commitHours);
+  commitHoursRef.current = commitHours;
+  useEffect(() => () => commitHoursRef.current(), []);
 
   const pickGoal = async (key: string) => {
     await updateSettings({ goalKey: key, goalHours: null });
@@ -132,10 +152,10 @@ export default function SettingsScreen() {
               style={[styles.customInput, { color: theme.text, borderColor: theme.border }]}
               keyboardType="number-pad"
               maxLength={4}
-              value={String(settings.goalHours ?? goal.totalHours)}
-              onChangeText={(v) =>
-                updateSettings({ goalHours: Math.max(1, Number(v) || 0) || 1 })
-              }
+              value={hoursText}
+              onChangeText={(v) => setHoursText(v.replace(/[^0-9]/g, ''))}
+              onBlur={commitHours}
+              onSubmitEditing={commitHours}
             />
           </View>
           <View style={{ flex: 2, justifyContent: 'flex-end' }}>
