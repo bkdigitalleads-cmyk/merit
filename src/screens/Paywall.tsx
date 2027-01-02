@@ -156,7 +156,8 @@ export default function PaywallModal({ privacyUrl }: { privacyUrl: string }) {
             Every hour counts{'\n'}toward your goal
           </Text>
           <Text style={[styles.subtitle, { color: theme.textSecondary }]}>
-            Start with {weeklyTrial ?? '3 days free'}. Log every volunteer shift, watch the requirement fill up, and hand your school a clean, signed hours log.
+            {weeklyTrial ? `Start with ${weeklyTrial}. ` : ''}
+            Log every volunteer shift, watch the requirement fill up, and hand your school a clean, signed hours log.
           </Text>
 
           <View style={styles.features}>
