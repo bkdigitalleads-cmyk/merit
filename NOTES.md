@@ -2,6 +2,10 @@
 
 Newest first. One entry per commit: date, version/build, what changed and why.
 
+- 2027-01-01: Repo only, no app build (app.json still 1.0.4 build 8; branch claude/ignore-file, pull request, NOT merged). The repo gets a .gitignore.
+  - What changed: a new .gitignore, the same five lines the other 21 app repos have (node_modules/, .expo/, *.log, .DS_Store, store/node_modules/). No app file touched.
+  - Why: Merit was the only repo without one, so a plain "git add" could pick up the installed packages. That happened once at the end of December: GitHub's secret scanning (alert 1, opened Dec 28 or 29) found a Google key inside a third-party package under node_modules in a commit that is on no branch now. The key belongs to that package, not to this app or to Brian. The alert can be closed on GitHub as not ours; that click is Brian's.
+  - Checked: npx tsc --noEmit passes. .eas/workflows/deploy.yml does not list .gitignore or NOTES.md, so merging this starts no build. No branch on GitHub holds node_modules (all five looked at).
 - 2026-12-28: Version 1.0.4 build 8 (from 1.0.3 build 7; branch claude/keyboard-notes-and-settings, pull request, NOT merged). The keyboard no longer covers what you type.
   - What changed: src/screens/EntryForm.tsx (the form's ScrollView takes `automaticallyAdjustKeyboardInsets`, the KeyboardAvoidingView is off on iOS so the two do not both move the page, and the Notes box gets `scrollEnabled={false}` so the page scrolls, not the box) and src/screens/Settings.tsx (the same inset on the Settings ScrollView, for the supervisor and target hours boxes). app.json: version 1.0.4, ios.buildNumber 8.
   - Why: in the simulator sweep of Dec 27 the Notes box on an entry and "Usual supervisor or coordinator" in Settings sat behind the keyboard. The patch is the one tested there (pictures: merit-notes-behind-keyboard-before.png, merit-notes-after-fix.png, merit-settings-behind-keyboard-before.png, merit-settings-after-fix.png), applied unchanged.
